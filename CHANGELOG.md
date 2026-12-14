@@ -117,3 +117,12 @@
 - **Concepts explained:** Object identity, accessible group naming, focus versus selection, and text contrast.
 - **Skills used:** /review
 - **TODO:** Address blank submissions, contrast, focus styling, group semantics, formatting and interaction tests.
+
+## 2026-12-14 — Weather search effect review
+
+- **Did:** Reviewed src/App.tsx without editing it. TypeScript and the heading test passed. Oxlint reported four warnings and Oxfmt reported formatting issues.
+- **Options considered:** Abort requests or ignore stale results. Consider both fetches, error handling and loading cleanup. See docs/TASK.md, Features 3, 6 and 8, and docs/hooks.md, Basic Hooks.
+- **Decision & justification:** Unresolved (not student's call during review) — no cleanup strategy chosen yet.
+- **Concepts explained:** Out-of-order responses, stale loading state and blank submissions retaining previous weather.
+- **Skills used:** /review
+- **TODO:** Choose cleanup behavior and cover overlapping requests and blank submissions with mocked tests.
