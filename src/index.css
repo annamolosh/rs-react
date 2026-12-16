@@ -1,0 +1,52 @@
+@import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&display=swap');
+
+:root {
+  font-family: 'Montserrat', sans-serif;
+  color: #183d36;
+  background-color: #f4f7f2;
+
+  --color-green: #397b65;
+  --color-green-light: #dcebe4;
+  --color-green-hover: #c9dfd3;
+
+  --color-blue: #426c91;
+  --color-blue-light: #e8eef5;
+
+  --color-orange: #e7a04a;
+  --color-orange-hover: #d98d35;
+
+  --color-background: #f4f7f2;
+  --color-white: #ffffff;
+  --color-text-muted: #849188;
+  --radius-card: 24px;
+  --radius-control: 14px;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+  min-height: 100vh;
+}
+
+button,
+input,
+select {
+  font: inherit;
+}
+
+button {
+  cursor: pointer;
+  transition:
+    background-color 0.2s ease,
+    transform 0.2s ease;
+}
+
+button:focus-visible,
+input:focus-visible {
+  outline: 3px solid var(--color-blue);
+  outline-offset: 3px;
+}
