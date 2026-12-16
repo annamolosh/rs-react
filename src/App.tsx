@@ -5,6 +5,9 @@ import type { Units } from './types';
 
 import { SavedLocationItem } from './SavedLocationItem';
 
+import { useLocalStorage } from './useLocalStorage';
+import type { SavedLocation } from './types';
+
 type SubmittedRequest = {
   city: string;
   units: Units;
@@ -52,7 +55,11 @@ export function App() {
   const [weather, setWeather] = useState<WeatherData | null>(null);
   const [isLoading, setIsLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
-  const [savedLocations, dispatch] = useReducer(savedLocationsReducer, []);
+  const [storedLocations, setStoredLocations] = useLocalStorage<SavedLocation[]>(
+    'saved-locations',
+    [],
+  );
+  const [savedLocations, dispatch] = useReducer(savedLocationsReducer, storedLocations);
   const [currentLocation, setCurrentLocation] = useState<CurrentLocation | null>(null);
 
   useEffect(() => {
@@ -115,6 +122,10 @@ export function App() {
     }
     fetchWeather();
   }, [submittedRequest]);
+
+  useEffect(() => {
+    setStoredLocations(savedLocations);
+  }, [savedLocations, setStoredLocations]);
 
   function handleSubmit(event: SubmitEvent<HTMLFormElement>) {
     event.preventDefault();
