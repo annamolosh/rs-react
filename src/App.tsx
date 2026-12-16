@@ -1,22 +1,36 @@
 import './App.css';
-import { useEffect, useState, type SubmitEvent } from 'react';
-type Units = 'metric' | 'imperial';
+import { useEffect, useReducer, useState, type SubmitEvent } from 'react';
+import { savedLocationsReducer } from './savedLocationsReducer';
+import type { Units } from './types';
+
+import { SavedLocationItem } from './SavedLocationItem';
+
 type SubmittedRequest = {
   city: string;
   units: Units;
 };
+
+type CurrentLocation = {
+  name: string;
+  latitude: number;
+  longitude: number;
+};
+
 type WeatherData = {
   temperature: number;
   weatherCode: number;
 };
+
 type GeocodingResult = {
   latitude: number;
   longitude: number;
   name: string;
 };
+
 type GeocodingResponse = {
   results?: GeocodingResult[];
 };
+
 type ForecastResponse = {
   current: {
     temperature_2m: number;
@@ -38,6 +52,8 @@ export function App() {
   const [weather, setWeather] = useState<WeatherData | null>(null);
   const [isLoading, setIsLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  const [savedLocations, dispatch] = useReducer(savedLocationsReducer, []);
+  const [currentLocation, setCurrentLocation] = useState<CurrentLocation | null>(null);
 
   useEffect(() => {
     async function fetchWeather() {
@@ -69,6 +85,11 @@ export function App() {
           setError('City not found.');
           return;
         }
+        setCurrentLocation({
+          name: location.name,
+          latitude: location.latitude,
+          longitude: location.longitude,
+        });
         const latitude = location.latitude;
         const longitude = location.longitude;
         const temperatureUnit = submittedRequest.units === 'metric' ? 'celsius' : 'fahrenheit';
@@ -100,6 +121,31 @@ export function App() {
     setSubmittedRequest({
       city: search,
       units: units,
+    });
+  }
+
+  function handleSaveLocation() {
+    if (!currentLocation || !submittedRequest) {
+      return;
+    }
+    const alreadySaved = savedLocations.some(
+      (location) =>
+        location.latitude === currentLocation.latitude &&
+        location.longitude === currentLocation.longitude,
+    );
+    if (alreadySaved) {
+      return;
+    }
+    dispatch({
+      type: 'ADD_LOCATION',
+      location: {
+        id: crypto.randomUUID(),
+        name: currentLocation.name,
+        latitude: currentLocation.latitude,
+        longitude: currentLocation.longitude,
+        units: submittedRequest.units,
+        status: 'idle',
+      },
     });
   }
 
@@ -152,24 +198,59 @@ export function App() {
         </section>
       </section>
 
-      <section className="results-card" aria-labelledby="results-heading">
+      {/* <section className="results-card" aria-labelledby="results-heading">
         <h2 id="results-heading">Search results</h2>
         {isLoading && <p>Loading weather...</p>}
         {error && <p role="alert">{error}</p>}
         {submittedRequest ? (
           <>
-            <p>City: {submittedRequest.city}</p>
-            <p>Units: {submittedRequest.units}</p>
+            <p>{submittedRequest.city}</p>
           </>
         ) : (
           <p>Your weather information will appear here.</p>
         )}
         {weather && (
-          <p>
-            {' '}
-            Temperature: {weather.temperature} {submittedRequest?.units === 'metric' ? '°C' : '°F'}
-          </p>
+          <>
+          <p>{weather.temperature}{' '}{submittedRequest?.units === 'metric' ? '°C' : '°F'}</p>
+          <button className="save-button" type="button" onClick={handleSaveLocation}>Save</button>
+          </>
         )}
+      </section> */}
+
+      <section className="results-card" aria-labelledby="results-heading">
+        <h2 id="results-heading">Search results</h2>
+
+        <div className="search-result-row">
+          <div className="search-result-info">
+            {submittedRequest ? (
+              <p className="saved-location-name">{submittedRequest.city}</p>
+            ) : (
+              <p>Your weather information will appear here.</p>
+            )}
+
+            {isLoading && <p>Loading weather...</p>}
+            {error && <p role="alert">{error}</p>}
+
+            {weather && (
+              <p className="saved-location-weather">
+                {weather.temperature} {submittedRequest?.units === 'metric' ? '°C' : '°F'}
+              </p>
+            )}
+          </div>
+
+          {weather && (
+            <button className="save-button" type="button" onClick={handleSaveLocation}>
+              Save
+            </button>
+          )}
+        </div>
+      </section>
+
+      <section className="saved-locations">
+        <h2>Saved locations</h2>
+        {savedLocations.map((location) => (
+          <SavedLocationItem key={location.id} location={location} dispatch={dispatch} />
+        ))}
       </section>
     </main>
   );

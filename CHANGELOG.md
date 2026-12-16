@@ -126,3 +126,20 @@
 - **Concepts explained:** Out-of-order responses, stale loading state and blank submissions retaining previous weather.
 - **Skills used:** /review
 - **TODO:** Choose cleanup behavior and cover overlapping requests and blank submissions with mocked tests.
+
+## 2026-12-16 — Saved locations review
+
+- **Did:** Reviewed six changed files. TypeScript, formatting and one heading test passed. Oxlint reported five warnings. No implementation edits.
+- **Options considered:** Abort or ignore stale searches across both requests, including loading and error updates. See docs/TASK.md, Features 3, 4, 6 and 8, and docs/hooks.md, Basic Hooks.
+- **Decision & justification:** Unresolved (not student's call during review) — observed AbortController for saved items. Search cleanup remains open.
+- **Concepts explained:** Overlapping searches, inconsistent city and temperature data, effect triggers, timer cleanup and keyboard focus.
+- **Skills used:** /review
+- **TODO:** Revisit search cleanup, blank submissions, saved list semantics, delay, focus styles and mocked tests.
+
+## 2026-12-16 — Cancellation of a city search
+
+- **Did:** Chose one fresh AbortController per search effect run, with its signal shared by geocoding and forecast requests. No source edits.
+- **Options considered:** Abort or ignore stale results, then one shared controller or separate controllers for the two requests. See docs/hooks.md, Basic Hooks, and docs/TASK.md, Feature 6.
+- **Decision & justification:** «Один потому что один контроллер может управлять несколькими запросами одновременно или последовательно если всем им передать один и тот же сигнал».
+- **Concepts explained:** Intentional cancellation versus network failure, shared signals and cleanup.
+- **TODO:** Explain how an older request's finally can affect the current loading indicator.
