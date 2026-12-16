@@ -143,3 +143,11 @@
 - **Decision & justification:** «Один потому что один контроллер может управлять несколькими запросами одновременно или последовательно если всем им передать один и тот же сигнал».
 - **Concepts explained:** Intentional cancellation versus network failure, shared signals and cleanup.
 - **TODO:** Explain how an older request's finally can affect the current loading indicator.
+
+## 2026-12-16 — GitHub Pages project path
+
+- **Did:** Verified origin annamolosh/rs-react and checked Vite's GitHub Pages guide. No configuration changes.
+- **Options considered:** Root path or repository subpath, depending on the deployment URL.
+- **Decision & justification:** Student confirmed GitHub Pages for rs-react. The standard project URL uses /rs-react/.
+- **Concepts explained:** Vite base controls asset URLs.
+- **TODO:** Configure the base path and verify deployment.
