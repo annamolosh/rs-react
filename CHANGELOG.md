@@ -35,3 +35,30 @@
 - **Concepts explained:** Path parameters identify a route resource; search parameters can preserve list state across nested detail navigation.
 - **TODO:** Define parsing and validation rules for `page`, `search`, and the character ID.
 - **Skills used:** /routing-review
+
+## 2026-12-20 — Общий layout и его тест
+
+- **Did:** Добавлен `RootLayout` с `header`, `main`, `Outlet` и `footer`; тест проверяет landmarks общего каркаса.
+- **Options considered:** Повторять шапку и подвал в страницах или вынести их в общий layout; проверять landmarks каркаса в тесте или оставить стартовый smoke test.
+- **Decision & justification:** Общий layout — «Благодаря общему layout не нужно повторять Header и Footer в каждом компоненте страницы». Тест проверяет `banner`, `main` и `contentinfo`, чтобы убедиться, что общий каркас существует и отображается.
+- **Concepts explained:** `Outlet` отображает текущую дочернюю страницу; семантические `header` и `footer` доступны как landmarks `banner` и `contentinfo`.
+- **TODO:** Заполнить общие `header` и `footer` содержимым.
+- **Skills used:** /log-decision
+
+## 2026-12-21 — Формирование URL с query-параметрами
+
+- **Did:** Ссылки на детали и кнопка закрытия добавляют query string только при наличии параметров.
+- **Options considered:** Всегда добавлять `?` или добавлять его только при непустых query-параметрах.
+- **Decision & justification:** Условно добавлять `?`, потому что без параметров получился бы URL `/characters?`, содержащий лишний символ.
+- **Concepts explained:** Query-разделитель нужен только при наличии query-параметров.
+- **TODO:** Проверить сохранение параметров каталога при открытии и закрытии детали.
+- **Skills used:** /log-decision
+
+## 2026-12-21 — Feature 2: Router и вложенный layout
+
+- **Did:** Настроены React Router в Data Mode и вложенные маршруты. `RootLayout` отображает дочерние страницы через `Outlet`; добавлены общие `header` и `footer`.
+- **Options considered:** React Router или TanStack Router; Data Mode или Declarative Mode; повторять общие элементы в страницах или вынести их в layout.
+- **Decision & justification:** React Router Data Mode — «он имеет понятную структуру маршрутов, поддерживает вложенную маршрутизацию и позволяет использовать `Outlet` для отображения дочерних страниц», а route loaders связывают загрузку данных с маршрутами. Общий layout выбран, чтобы не повторять Header и Footer в страницах.
+- **Concepts explained:** `Outlet` показывает текущий дочерний маршрут; вложенный layout позволяет сохранять общую оболочку при смене страницы.
+- **TODO:** Заполнить About и 404 страницы по требованиям задачи.
+- **Skills used:** /log-decision
