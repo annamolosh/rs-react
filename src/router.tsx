@@ -14,38 +14,43 @@ function characterLoader({ params }: LoaderFunctionArgs) {
   return getCharacter(params.id!);
 }
 
-const router = createBrowserRouter([
+const router = createBrowserRouter(
+  [
+    {
+      path: '/',
+      element: <RootLayout />,
+      children: [
+        {
+          index: true,
+          element: <HomePage />,
+        },
+        {
+          path: 'about',
+          element: <AboutPage />,
+        },
+        {
+          path: 'characters',
+          element: <CharactersLayout />,
+          children: [
+            {
+              path: 'details/:id',
+              element: <CharacterDetails />,
+              loader: characterLoader,
+              errorElement: <p>Failed to load character</p>,
+            },
+          ],
+        },
+        {
+          path: '*',
+          element: <NotFound />,
+        },
+      ],
+    },
+  ],
   {
-    path: '/',
-    element: <RootLayout />,
-    children: [
-      {
-        index: true,
-        element: <HomePage />,
-      },
-      {
-        path: 'about',
-        element: <AboutPage />,
-      },
-      {
-        path: 'characters',
-        element: <CharactersLayout />,
-        children: [
-          {
-            path: 'details/:id',
-            element: <CharacterDetails />,
-            loader: characterLoader,
-            errorElement: <p>Failed to load character</p>,
-          },
-        ],
-      },
-      {
-        path: '*',
-        element: <NotFound />,
-      },
-    ],
+    basename: import.meta.env.BASE_URL,
   },
-]);
+);
 
 export function AppRouter() {
   return <RouterProvider router={router} />;
