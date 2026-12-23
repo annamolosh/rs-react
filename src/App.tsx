@@ -1,3 +1,5 @@
+import { Outlet, Link } from 'react-router';
+import './App.css';
 /**
  * Placeholder starting point.
  *
@@ -6,15 +8,42 @@
  * assistant, and build it in small, understood steps. Replace this component as
  * you go, and record each decision in CHANGELOG.md.
  */
-export function App() {
+export function RootLayout() {
   return (
-    <main>
-      <h1>Character Catalog — start here</h1>
-      <p>
-        Open <code>TASK.md</code> for the requirements, then work through them with your AI
-        assistant as a coach (see <code>CLAUDE.md</code>). Log every decision in{' '}
-        <code>CHANGELOG.md</code>.
-      </p>
-    </main>
+    <>
+      <header>
+        <nav>
+          <a href="https://github.com/rolling-scopes-school/tasks/blob/master/react/modules/tasks/task-2-routing.md">
+            Character Catalog
+          </a>
+          <ul>
+            <li>
+              <Link to="/">Home</Link>
+            </li>
+            <li>
+              <Link to="/about">About</Link>
+            </li>
+            <li>
+              <Link to="/characters">Characters</Link>
+            </li>
+          </ul>
+        </nav>
+      </header>
+      <main>
+        <Outlet />
+      </main>
+      <footer className="main-footer">
+        <ul>
+          <li>
+            <a href="https://github.com/annamolosh" target="_blank" rel="noopener noreferrer">
+              Hanna Molash
+            </a>
+          </li>
+          <li>
+            <a href="https://rickandmortyapi.com">Powered by Rick and Morty API</a>
+          </li>
+        </ul>
+      </footer>
+    </>
   );
 }
