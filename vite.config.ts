@@ -32,10 +32,10 @@ export default defineConfig({
       include: ['src/**/*.{js,jsx,ts,tsx}'],
       // Enforce the task's coverage bar (see TASK.md — statements >= 80%).
       thresholds: {
-        statements: 0,
-        branches: 0,
-        functions: 0,
-        lines: 0,
+        statements: 80,
+        branches: 50,
+        functions: 50,
+        lines: 80,
       },
       exclude: ['src/main.tsx', 'src/vite-env.d.ts', '**/*.config.*', '**/*.test.{ts,tsx}'],
     },
