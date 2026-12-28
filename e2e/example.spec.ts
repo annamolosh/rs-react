@@ -7,3 +7,28 @@ test('app loads and shows the starting heading', async ({ page }) => {
   await page.goto('/');
   await expect(page.getByRole('heading', { name: /mini-shop/iu })).toBeVisible();
 });
+
+const mockProduct = {
+  id: 1,
+  title: 'Test Product',
+  price: 10,
+  description: 'Test description',
+  category: 'electronics',
+  image: 'https://example.com/product.jpg',
+};
+
+test('user can add a product to the cart', async ({ page }) => {
+  await page.route('https://fakestoreapi.com/products', async (route) => {
+    await route.fulfill({
+      status: 200,
+      contentType: 'application/json',
+      body: JSON.stringify([mockProduct]),
+    });
+  });
+
+  await page.goto('/');
+
+  await page.getByRole('button', { name: 'Add to cart' }).click();
+
+  await expect(page.getByText('Cart items: 1')).toBeVisible();
+});
